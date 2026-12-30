@@ -1,183 +1,122 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>EvoDrop</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>EvoDrop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:'Inter',sans-serif;color:#fff;background:radial-gradient(600px 400px at 50% -10%,#0ea5e955,transparent),linear-gradient(180deg,#07111f,#0b1220 55%,#050a14);min-height:100vh;padding:18px 16px 96px}
-  .top{display:flex;align-items:center;justify-content:space-between}
-  .user{display:flex;align-items:center;gap:10px}
-  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#2563eb);display:grid;place-items:center;font-weight:800}
-  .muted{color:#94a3b8;font-size:13px}
-  .pill{background:#ffffff14;border:1px solid #ffffff22;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
-  .hero{text-align:center;margin:28px 0 18px}
-  .logo{width:96px;height:96px;margin:auto;border-radius:28px;background:linear-gradient(145deg,#38bdf8,#2563eb 60%,#1d4ed8);display:grid;place-items:center;font-size:48px;box-shadow:0 20px 50px #2563eb66}
-  h1{font-size:34px;margin:16px 0 6px;letter-spacing:-.5px}
-  .card{background:linear-gradient(180deg,#ffffff14,#ffffff08);border:1px solid #ffffff1f;border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
-  .balance{text-align:center;margin:18px 0}
-  .points{font-size:44px;font-weight:800;line-height:1;margin:8px 0}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-  .stat{text-align:center;padding:16px}
-  .stat b{font-size:20px;display:block}
-  .btn{width:100%;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0ea5e9,#2563eb);box-shadow:0 12px 30px #2563eb55;cursor:pointer}
-  .btn:active{transform:scale(.98)}
-  .btn:disabled{opacity:.55;box-shadow:none}
-  h3{margin:24px 4px 12px;font-size:17px}
-  .task{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;text-decoration:none;color:#fff}
-  .icon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#ffffff14;display:grid;place-items:center;font-size:22px}
-  .task div{flex:1}.task b{display:block;font-size:15px}.task span{color:#94a3b8;font-size:13px}
-  .reward{font-weight:800;color:#38bdf8}
-  .nav{position:fixed;left:14px;right:14px;bottom:14px;background:#0f1b2de6;border:1px solid #ffffff1f;border-radius:20px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(16px)}
-  .nav button{background:none;border:0;color:#94a3b8;font-weight:700;font-size:12px;padding:6px}
-  .nav button.active{color:#fff}
-  .nav span{display:block;font-size:20px;margin-bottom:3px}
-  .note{text-align:center;color:#64748b;font-size:12px;line-height:1.5;margin-top:18px}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#0b1220;padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
-  .toast.show{opacity:1;transform:translateX(-50%)}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;color:#fff;background:radial-gradient(700px 420px at 85% -5%,#7c3aed88,transparent),linear-gradient(180deg,#1b103d,#120a2e);min-height:100vh;padding:20px 16px 104px}
+h1{font-size:28px;margin:0}h2{margin:24px 0 12px}h3{letter-spacing:2px;font-size:13px;color:#c4b5fd;margin:26px 2px 12px}.muted{color:#a99bc9;font-size:14px}.page{display:none}.page.active{display:block}
+.card{background:linear-gradient(180deg,#ffffff12,#ffffff07);border:1px solid #a78bfa33;border-radius:22px;padding:18px;margin-bottom:12px}.row{display:flex;align-items:center;gap:14px}.row>div:nth-child(2){flex:1}
+.icon{width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#7c3aed33;border:1px solid #a78bfa44;display:grid;place-items:center;font-size:22px}
+.btn{border:0;border-radius:16px;padding:13px 20px;font-weight:800;color:#fff;background:linear-gradient(90deg,#8b5cf6,#a78bfa);cursor:pointer}.btn.full{width:100%;padding:16px;margin-top:12px}.btn.ghost{background:#ffffff14}.btn:disabled{opacity:.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.big{font-size:40px;font-weight:800;margin:8px 0}.green{color:#34d399}.pink{color:#f0abfc}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#7c3aed44;font-size:13px;font-weight:700}.bar{height:10px;background:#ffffff1a;border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#ec4899)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}.day{text-align:center;padding:10px 2px;border-radius:14px;background:#ffffff0d;font-size:12px}.day b{display:block}.day.done{background:#7c3aed66}
+.coin{width:56px;height:56px;flex:0 0 56px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800}.right{text-align:right}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#160d33f2;border-top:1px solid #ffffff1a;padding:10px 8px 16px;display:grid;grid-template-columns:repeat(5,1fr)}.nav button{background:none;border:0;color:#a99bc9;font-weight:700;font-size:12px;padding:9px 2px;border-radius:16px}.nav span{display:block;font-size:20px}.nav button.active{background:linear-gradient(180deg,#e9d5ff,#c4b5fd);color:#2e1065}
+.switch{width:58px;height:32px;border-radius:99px;background:#ffffff22;position:relative;flex:0 0 58px;cursor:pointer}.switch:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.switch.on{background:#a78bfa}.switch.on:after{left:29px}
+hr{border:0;border-top:1px solid #ffffff14;margin:16px 0}.tile{padding:20px}.tile b{font-size:19px;display:block;margin:14px 0 4px}
+.wheelWrap{position:relative;width:300px;height:300px;margin:24px auto}.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:34px;z-index:2;color:#e9d5ff}
+#wheel{width:100%;height:100%;border-radius:50%;border:4px solid #facc1555;transition:transform 4s cubic-bezier(.12,.8,.08,1);background:conic-gradient(#1e1b4b 0 51deg,#e9d5ff 51deg 103deg,#2e1065 103deg 154deg,#8b5cf6 154deg 206deg,#a78bfa 206deg 257deg,#1e1b4b 257deg 309deg,#7c3aed 309deg 360deg);display:grid;place-items:center}
+#wheel span{width:76px;height:76px;border-radius:50%;background:#c4b5fd;display:grid;place-items:center;font-size:30px;color:#2e1065}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}.modal.show{display:flex}.sheet{background:#1e1245;width:100%;border-radius:26px 26px 0 0;padding:24px;text-align:center}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#fff;color:#1e1b4b;padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;transition:.25s;white-space:nowrap;z-index:10}.toast.show{opacity:1}
+.credit{border-radius:24px;padding:22px;background:linear-gradient(135deg,#7c3aed,#4c1d95,#a78bfa);min-height:180px}.chip{width:52px;height:38px;border-radius:8px;background:#facc15;margin:22px 0}
+</style></head><body>
 
-  <div class="top">
-    <div class="user">
-      <div class="avatar" id="avatar">E</div>
-      <div><b id="username">Guest</b><div class="muted">EvoDrop Member</div></div>
-    </div>
-    <div class="pill">💧 EvoDrop</div>
-  </div>
+<section class="page active" id="home">
+<div class="row"><div class="coin" id="avatar" style="background:#8b5cf6">E</div><div><div class="muted">Welcome</div><b id="username" style="font-size:24px">Guest</b><br><span class="pill">Telegram</span> <span class="pill green">Active</span></div><div class="icon">🔔</div></div><br>
+<div class="card" style="text-align:center"><span class="pill">👛 EvoDrop</span> <span class="pill">🛡️ Web3</span></div>
+<div class="card"><div class="row"><div class="icon">👛</div><div class="muted">Total Balance</div><div class="coin" style="background:#c4b5fd;color:#2e1065">E</div></div>
+<div class="big" id="usdBal">$0.00 <small style="font-size:16px">USD</small></div><span class="pill green">+0.00% today</span> <span class="pill">Show in USD ›</span></div>
+<div class="grid3"><div class="card" style="text-align:center" onclick="soon()">✈️<br><b>Send</b></div><div class="card" style="text-align:center" onclick="soon()">⇄<br><b>Swap</b></div><div class="card" style="text-align:center" onclick="addWallet()">▣<br><b>Deposit</b></div></div>
+<div class="card row" onclick="go('cards')"><div style="flex:1"><b>Crypto Cards</b> <span class="pill">SOON</span><div class="muted">Virtual cards are on the way</div></div><div class="icon">💳</div></div>
 
-  <div class="hero">
-    <div class="logo">💧</div>
-    <h1>EvoDrop</h1>
-    <div class="muted">Claim daily. Complete tasks. Grow with the community.</div>
-  </div>
+<div class="card"><h2 class="pink" style="text-align:center;margin:4px">EVO Genesis Airdrop</h2><p class="muted" style="text-align:center">Limited community allocation · first come, first served</p>
+<div class="row"><div><div class="muted">Allocated</div><b>7,000,000 EVO</b></div><div class="right"><div class="muted">Remaining</div><b class="pink">374,601 EVO</b></div></div><div class="bar"><i style="width:95%"></i></div>
+<div class="row muted"><div>Community claiming</div><div class="right">95% claimed</div></div><hr>
+<p>📈 EVO listing announcement coming soon</p><p>🌐 Launching on Solana and TON</p><p>🎁 Claim your share before the pool runs out</p>
+<div class="row"><div><div class="muted">Rate</div><b style="color:#c4b5fd;font-size:24px">0.0100</b></div><div class="right"><div class="muted">You hold</div><b id="hold" style="font-size:24px">0 EVO</b></div></div></div>
 
-  <div class="card balance">
-    <div class="muted">TOTAL BALANCE</div>
-    <div class="points" id="points">0</div>
-    <div class="muted">Community Points</div>
-  </div>
+<div class="card row" onclick="soon()"><div class="icon">💳</div><div><b>Buy Cryptocurrency</b><div class="muted">Card, Apple Pay, Google Pay</div></div><span class="pill">SOON</span></div>
+<div class="card row" onclick="invite()"><div class="icon">👥</div><div><b>Referral Program</b><div class="muted">Invite friends & earn rewards</div></div><span>›</span></div>
+<div class="grid">
+<div class="card tile" onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})"><div class="icon">✅</div><b>Tasks</b><span class="muted">Earn tokens</span></div>
+<div class="card tile" onclick="go('spin')"><div class="icon">🎡</div><b>Lucky Spin</b><span class="muted">Free spin</span></div>
+<div class="card tile" onclick="go('staking')"><div class="icon">🛡️</div><b>Staking</b><span class="muted">Lock EVO, earn daily</span></div>
+<div class="card tile" onclick="invite()"><div class="icon">📣</div><b>Ambassador</b><span class="muted">Promote and earn</span></div></div>
 
-  <button class="btn" id="claimBtn" onclick="claim()">🎁 Claim Daily Reward +100</button>
+<h3>COMMUNITY ACTIVITY &nbsp;<span class="green">● Live</span></h3>
+<div class="card"><p>🎁 Join @sboyupdatehub for daily codes</p><hr><p>👥 Invite friends to earn +1,000 EVO</p><hr><p>🎡 Free Lucky Spin every 1 hour</p></div>
 
-  <div class="grid">
-    <div class="card stat"><b id="streak">0</b><span class="muted">Day Streak</span></div>
-    <div class="card stat"><b id="refs">0</b><span class="muted">Invites</span></div>
-  </div>
+<h2 id="tasks">Tasks</h2><div class="muted">Complete tasks and earn EVO points</div>
+<h3>DAILY CHECK-IN</h3><div class="card"><div class="row"><div><b id="dayTitle">Day 1 reward</b><div class="muted">Claim your daily reward</div></div><b id="dayReward" style="color:#c4b5fd">+50</b></div><div class="days" id="days"></div><button class="btn full" id="claimBtn" onclick="claim()">Check in</button></div>
+<h3>WATCH AND EARN</h3><div class="card row"><div class="icon">▶️</div><div><b>Watch & Earn</b><div class="muted" id="watchCount">0 / 10 today</div></div><div class="right"><b>+10</b><br><button class="btn" onclick="watchAd()">Watch</button></div></div>
+<h3>TASKS</h3>
+<div class="card row"><div class="icon">📢</div><div><b>Join Sboy Update Hub</b><div class="muted">Get the daily code</div></div><div class="right"><b>+500</b><br><button class="btn" onclick="task('tg','https://t.me/sboyupdatehub',500)">Verify</button></div></div>
+<div class="card row"><div class="icon">🔑</div><div><b>Enter Daily Code</b><div class="muted">From @sboyupdatehub</div></div><div class="right"><b>+200</b><br><button class="btn" onclick="enterCode()">Enter</button></div></div>
+<div class="card row"><div class="icon">𝕏</div><div><b>Follow on X</b><div class="muted">@Sboy271m</div></div><div class="right"><b>+500</b><br><button class="btn" onclick="task('x','https://x.com/Sboy271m',500)">Verify</button></div></div>
 
-  <h3>Daily Tasks</h3>
+<h2>Assets</h2><div id="coins"></div>
+<h2>Media Center</h2><div class="card"><div style="height:130px;border-radius:16px;background:linear-gradient(135deg,#4c1d95,#ec4899);display:grid;place-items:center;font-size:28px;font-weight:800">EvoDrop is live.</div><p class="muted">Our website is live</p><b>EvoDrop now has an official Mini App</b><p class="muted">Follow @sboyupdatehub for updates...</p></div>
+<p class="muted" style="text-align:center;font-size:12px">EVO are community points with no guaranteed monetary value.</p>
+</section>
 
-  <a class="card task" href="https://t.me/sboyupdatehub" target="_blank">
-    <div class="icon">📢</div>
-    <div><b>Join Sboy Update Hub</b><span>Get the daily code in the channel</span></div>
-    <div class="reward">+500</div>
-  </a>
+<section class="page" id="spin"><button class="btn ghost" onclick="go('home')">‹</button> <b style="font-size:24px">Lucky Spin</b><div class="muted">A free spin every few hours</div><br>
+<div class="card" style="text-align:center"><h2>Lucky Spin</h2><p class="muted">One free spin every 1 hour. Prizes: 0, 2, 5, 10, 20, 50 EVO</p>
+<div class="wheelWrap"><div class="pointer">▼</div><div id="wheel"><span>⚡</span></div></div>
+<button class="btn full" id="spinBtn" onclick="spin()">Spin now</button><p class="muted">Friends joined: 0 · Bonus spins: 0</p></div>
+<h3>YOUR CHANCES</h3><div class="card"><p>2 EVO <span style="float:right;color:#c4b5fd">30%</span></p><hr><p>5 EVO <span style="float:right;color:#c4b5fd">25%</span></p><hr><p>10 EVO <span style="float:right;color:#c4b5fd">18%</span></p><hr><p>20 EVO <span style="float:right;color:#c4b5fd">12%</span></p><hr><p>50 EVO <span style="float:right;color:#c4b5fd">5%</span></p></div></section>
 
-  <div class="card task" onclick="enterCode()">
-    <div class="icon">🔑</div>
-    <div><b>Enter Daily Code</b><span>Find today's code in @sboyupdatehub</span></div>
-    <div class="reward">+200</div>
-  </div>
+<section class="page" id="staking"><button class="btn ghost" onclick="go('home')">‹</button> <b style="font-size:24px">Staking</b><div class="muted">Lock EVO, earn points daily</div><br>
+<div class="card" style="text-align:center"><div class="coin" style="width:110px;height:110px;margin:auto;background:#1e1b4b;border:4px solid #a78bfa;font-size:42px">⚡</div>
+<p class="muted">Profit earned (EVO)</p><div class="big" id="profit">0.00000000</div><span class="pill green" id="level">Starter · +2 EVO / day</span>
+<p class="muted">Referral boost: +0 / day. Every friend adds a boost.</p></div>
+<div class="card"><div class="row"><div><div class="muted">Staked</div><b id="staked" style="font-size:24px">0 EVO</b></div><div class="right"><div class="muted">Total earned</div><b id="earned">0 EVO</b></div></div>
+<p class="muted">ⓘ Collect within 24h for profit to fill.</p><div class="bar"><i id="stakeBar" style="width:0%"></i></div>
+<div class="grid"><button class="btn" onclick="collect()">Collect profit</button><button class="btn ghost" onclick="stake()">+ Add EVO</button></div></div>
+<h3>LEVELS</h3><div id="levels"></div></section>
 
-  <a class="card task" href="https://x.com/Sboy271m" target="_blank">
-    <div class="icon">𝕏</div>
-    <div><b>Follow on X</b><span>@Sboy271m</span></div>
-    <div class="reward">+500</div>
-  </a>
+<section class="page" id="assets"><h1>Assets</h1><div class="muted">Manage your balance</div><br><div class="card"><div class="muted">Total Balance</div><div class="big" id="points">0 EVO</div><button class="btn full" onclick="addWallet()">👛 Add Wallet Address</button></div><div id="coins2"></div></section>
 
-  <div class="card task" onclick="invite()">
-    <div class="icon">👥</div>
-    <div><b>Invite Friends</b><span>Earn for every friend who joins</span></div>
-    <div class="reward">+1,000</div>
-  </div>
+<section class="page" id="market"><h1>Market</h1><div class="muted">EVO preview</div><br><div class="card row"><div class="coin" style="background:#8b5cf6">E</div><div><b>EvoDrop EVO</b><div style="color:#c4b5fd">0.0100</div></div><div class="right muted">Balance<br><b id="marketBal" style="color:#fff">0</b></div></div>
+<div class="grid"><button class="btn" style="background:#10b981;padding:16px" onclick="soon()">Buy EVO</button><button class="btn" style="padding:16px" onclick="soon()">Sell EVO</button></div><br>
+<div class="card"><b>EVO Price</b><div class="big">0.0100</div><div class="green">↗ +0% (Change)</div><div style="height:130px;border-bottom:3px solid #34d399;background:linear-gradient(180deg,#34d39933,transparent);margin-top:24px"></div></div></section>
 
-  <div class="card task" onclick="addWallet()">
-    <div class="icon">👛</div>
-    <div><b id="walletTitle">Add Wallet Address</b><span id="walletText">Public address only. Never share your seed phrase.</span></div>
-    <div>›</div>
-  </div>
+<section class="page" id="cards"><h1>Crypto Cards</h1><div class="muted">Virtual debit cards</div><br><div class="card"><div class="muted">TOTAL BALANCE</div><div class="big">$0.00</div><div class="muted">🌐 Worldwide · 🛡️ Secured at launch</div></div>
+<div class="credit"><b>E &nbsp;EvoDrop</b><span style="float:right">VIRTUAL</span><div class="chip"></div><div style="letter-spacing:3px">•••• •••• •••• EVOD</div><br><div class="muted">CARD HOLDER</div><b id="cardName">MEMBER</b></div><br>
+<div class="card" style="text-align:center;padding:30px"><div style="font-size:42px">💳</div><h2>No Cards Yet</h2><button class="btn" onclick="soon()">+ Issue Card</button><p class="muted">COMING SOON</p></div></section>
 
-  <p class="note">EvoDrop points are community points for engagement in @sboyupdatehub. They have no guaranteed monetary value.</p>
+<section class="page" id="profile"><h1>Settings</h1><div class="muted">Manage your preferences</div><br>
+<div class="card row"><div class="coin" id="avatar2" style="background:#8b5cf6">E</div><div><b id="username2" style="font-size:21px">Guest</b><div><span class="pill">Telegram</span> <span class="pill green">Active</span></div></div></div>
+<h3>ACCOUNT</h3><div class="card"><div class="row"><div class="icon">✈️</div><div><b id="tgName">Guest</b><div class="muted">Telegram name</div></div><span class="green">Connected</span></div><hr>
+<div class="row" onclick="addWallet()"><div class="icon">👛</div><div><b id="walletText">Add Wallet</b><div class="muted">Public address only</div></div><span>›</span></div><hr>
+<div class="row"><div class="icon">👤</div><div><b id="userId">ID —</b><div class="muted">EvoDrop ID</div></div></div></div>
+<h3>SECURITY</h3><div class="card"><div class="row"><div class="icon">🔒</div><div><b>Set PIN</b><div class="muted">4-digit PIN</div></div><span class="muted">SOON</span></div><hr><div class="row"><div class="icon">🛡️</div><div><b>Recovery Phrase</b><div class="muted">Never share your seed phrase</div></div><span class="muted">SOON</span></div></div>
+<h3>🌐 PREFERENCES</h3><div class="card" id="prefs"></div>
+<div class="card row" onclick="soon()"><div class="icon">🎁</div><div><b>My Gifts</b><div class="muted">Vouchers, NFTs and gift cards</div></div><span>›</span></div>
+<div class="card row" onclick="invite()"><div class="icon" style="background:#ec4899">🎁</div><div><b>Referral Program</b><div class="muted">Invite friends & earn rewards</div></div><span>›</span></div>
+<div class="card row" onclick="window.open('https://t.me/sboyupdatehub','_blank')"><div class="icon">👥</div><div><b>Community Group</b><div class="muted">Join our Telegram community</div></div><span>›</span></div></section>
 
-  <div class="nav">
-    <button class="active"><span>🏠</span>Home</button>
-    <button onclick="document.querySelector('h3').scrollIntoView({behavior:'smooth'})"><span>✅</span>Tasks</button>
-    <button onclick="invite()"><span>👥</span>Invite</button>
-    <button onclick="addWallet()"><span>👛</span>Wallet</button>
-  </div>
+<nav class="nav"><button class="active" data-p="home" onclick="go('home',this)"><span>🏠</span>Home</button><button data-p="assets" onclick="go('assets',this)"><span>👛</span>Assets</button><button data-p="market" onclick="go('market',this)"><span>📈</span>Market</button><button data-p="cards" onclick="go('cards',this)"><span>💳</span>Cards</button><button data-p="profile" onclick="go('profile',this)"><span>👤</span>Profile</button></nav>
 
-  <div class="toast" id="toast"></div>
+<div class="modal" id="adModal"><div class="sheet"><div class="row"><b style="font-size:20px">Watch an ad</b><span onclick="closeAd()" style="font-size:22px">✕</span></div><div class="big" id="adTimer">5s</div><p class="muted" id="adText">Your reward is almost ready.</p><button class="btn full" id="adBtn" disabled onclick="getAdReward()">Get reward</button><button class="btn full ghost" onclick="watchAd(true)">Open the ad again</button></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
-  const tg = window.Telegram?.WebApp;
-  if(tg){ tg.ready(); tg.expand(); }
-
-  const user = tg?.initDataUnsafe?.user;
-  if(user){
-    document.getElementById('username').textContent = user.first_name || 'Member';
-    document.getElementById('avatar').textContent = (user.first_name || 'E')[0].toUpperCase();
-  }
-
-  let points = parseInt(localStorage.getItem('evo_points') || '500');
-  let streak = parseInt(localStorage.getItem('evo_streak') || '0');
-  const today = new Date().toDateString();
-
-  function render(){
-    document.getElementById('points').textContent = points.toLocaleString();
-    document.getElementById('streak').textContent = streak;
-    const claimed = localStorage.getItem('evo_claim') === today;
-    const btn = document.getElementById('claimBtn');
-    btn.disabled = claimed;
-    btn.textContent = claimed ? '✅ Claimed Today — Come Back Tomorrow' : '🎁 Claim Daily Reward +100';
-    const w = localStorage.getItem('evo_wallet');
-    if(w){
-      document.getElementById('walletTitle').textContent = 'Wallet Connected';
-      document.getElementById('walletText').textContent = w.slice(0,6) + '...' + w.slice(-6);
-    }
-  }
-  function save(){ localStorage.setItem('evo_points', points); render(); }
-  function toast(msg){
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'),2200);
-    if(tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-  }
-  function claim(){
-    if(localStorage.getItem('evo_claim') === today) return;
-    points += 100; streak += 1;
-    localStorage.setItem('evo_claim', today);
-    localStorage.setItem('evo_streak', streak);
-    save(); toast('+100 points claimed');
-  }
-  function enterCode(){
-    if(localStorage.getItem('evo_code_date') === today){ toast('Code already used today'); return; }
-    const code = prompt("Enter today's code from @sboyupdatehub:");
-    if(!code) return;
-    if(code.trim().toUpperCase() === 'EVOLVE123'){
-      points += 200;
-      localStorage.setItem('evo_code_date', today);
-      save(); toast('+200 points added');
-    } else toast('Wrong code');
-  }
-  function invite(){
-    const id = user?.id || '';
-    const link = 'https://t.me/EvoDropBot?start=' + id;
-    if(navigator.share){ navigator.share({title:'EvoDrop', text:'Join EvoDrop and claim your points', url:link}); }
-    else prompt('Copy your invite link:', link);
-  }
-  function addWallet(){
-    const w = prompt('Paste your public wallet address only:');
-    if(w && w.trim().length >= 20){
-      localStorage.setItem('evo_wallet', w.trim());
-      render(); toast('Wallet saved');
-    } else if(w) toast('Address looks too short');
-  }
-  render();
-</script>
-</body>
-</html>
-
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}const user=tg?.initDataUnsafe?.user,today=new Date().toDateString();
+let points=+localStorage.getItem('evo_points')||500,streak=+localStorage.getItem('evo_streak')||0,staked=+localStorage.getItem('evo_staked')||0,earned=+localStorage.getItem('evo_earned')||0,rot=0;
+const rewards=[50,100,150,200,250,300,400];
+if(user){let n='@'+(user.username||user.first_name);username.textContent=n;username2.textContent=n;tgName.textContent=user.first_name;avatar.textContent=avatar2.textContent=user.first_name[0];cardName.textContent=user.first_name.toUpperCase();userId.textContent='ID '+user.id}
+function go(id,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.p===id));window.scrollTo(0,0);render()}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}function soon(){toast('Coming soon')}
+function save(){localStorage.setItem('evo_points',points);render()}
+function coinHTML(){return [['E','EvoDrop','EVO','0.0100','#8b5cf6',points],['₮','Tether USD','USDT','1.00','#14b8a6',0],['₿','Bitcoin','BTC','—','#f59e0b',0],['◆','Ethereum','ETH','—','#627eea',0]].map(c=>`<div class="card row"><div class="coin" style="background:${c[4]}">${c[0]}</div><div><b>${c[1]} <span class="muted">${c[2]}</span></b><div style="color:#c4b5fd">${c[3]}</div></div><div class="right"><b>${c[5].toLocaleString()} ${c[2]}</b></div></div>`).join('')}
+function render(){hold.textContent=points.toLocaleString()+' EVO';document.getElementById('points').textContent=points.toLocaleString()+' EVO';marketBal.textContent=points.toLocaleString();usdBal.innerHTML='$'+(points*0.01).toFixed(2)+' <small style="font-size:16px">USD</small>';
+coins.innerHTML=coinHTML();coins2.innerHTML=coinHTML();
+let claimed=localStorage.getItem('evo_claim')===today,day=Math.min(streak+(claimed?0:1),7);days.innerHTML=rewards.map((r,i)=>`<div class="day ${i<streak?'done':''}">D${i+1}<b>${r}</b></div>`).join('');
+dayTitle.textContent='Day '+day+' reward';dayReward.textContent='+'+rewards[day-1];claimBtn.disabled=claimed;claimBtn.textContent=claimed?'Checked in':'Check in';
+watchCount.textContent=(+localStorage.getItem('evo_watch_'+today)||0)+' / 10 today';
+stakedEl();spinTimer();
+let w=localStorage.getItem('evo_wallet');if(w)walletText.textContent=w.slice(0,8)+'...'+w.slice(-6)}
+function stakedEl(){document.getElementById('staked').textContent=staked.toLocaleString()+' EVO';document.getElementById('earned').textContent=earned.toLocaleString()+' EVO';stakeBar.style.width=Math.min(staked/10,100)+'%';
+let lv=staked>=10000?'Diamond · +100 EVO / day':staked>=5000?'Platinum · +50 EVO / day':staked>=1000?'Gold · +20 EVO / day':staked>=500?'Silver · +10 EVO / day':'Starter · +2 EVO / day';level.textContent=lv;
+levels.innerHTML=[['Starter','Stake from 100 EVO','+2'],['Silver','Stake from 500 EVO','+10'],['Gold','Stake from 1,000 EVO','+20'],['Platinum','Stake from 5,000 EVO','+50'],['Diamond','Stake from 10,000 EVO','+100']].map(l=>`<div class="card row"><div class="icon">⚡</div><div><b>${l[0]}</b><div class="muted">${l[1]}</div></div><div class="right"><b style="color:#c4b5fd">${l[2]}</b><div class="muted">EVO / day</div></div></div>`).join('')}
+setInterval(()=>{if(staked>0){let p=(Date.now()-(+localStorage.getItem('evo_stake_time')|
